@@ -32,7 +32,7 @@ export default function Experience() {
         Experience
       </p>
       <h3 className="tools-title reveal d1" data-aos="fade-left">
-        Internship Experience
+        Work &amp; Internship Experience
       </h3>
       <p className="tools-sub reveal d2" data-aos="fade-up">
         Real work experience in the industry.
@@ -50,10 +50,19 @@ export default function Experience() {
                 <div className="timeline-dot" />
                 {i < MAGANG.length - 1 && <div className="timeline-line" />}
               </div>
-              <div className="magang-body">
+              <div className="magang-body" style={{ position: 'relative' }}>
+                <span
+                  className="magang-badge"
+                  style={{
+                    position: 'absolute',
+                    top: '16px',
+                    right: '16px',
+                  }}>
+                  {m.type || 'Internship'}
+                </span>
                 <div className="magang-header">
                   <div className="magang-logo">
-                    <img src={m.logo} alt={m.perusahaan} />
+                    <img src={m.logo} alt={m.perusahaan} loading="lazy" decoding="async" />
                   </div>
                   <div className="magang-info">
                     <h4 className="magang-posisi">{m.posisi}</h4>
@@ -69,7 +78,6 @@ export default function Experience() {
                       <span className="magang-lokasi">{m.lokasi}</span>
                     </div>
                   </div>
-                  <span className="magang-badge">Internship</span>
                 </div>
                 <p className="magang-desk">{m.deskripsi}</p>
                 <div className="magang-tech">
@@ -189,7 +197,7 @@ export default function Experience() {
                           onClick={() => setSelectedCert(cert)}>
                           {cert.image && (
                             <div className="certificate-image-modal">
-                              <img src={cert.image} alt={cert.title} />
+                              <img src={cert.image} alt={cert.title} loading="lazy" decoding="async" />
                             </div>
                           )}
                           <div className="certificate-info-modal">

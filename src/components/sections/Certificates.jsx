@@ -3,6 +3,21 @@ import { certificates } from '../../data/certificates';
 
 export default function Certificates() {
   const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedYear, setSelectedYear] = useState('All');
+
+  const sortedCertificates = [...certificates].sort(
+    (a, b) => Number(b.date) - Number(a.date)
+  );
+
+  const years = [
+    'All',
+    ...Array.from(new Set(sortedCertificates.map((c) => c.date))),
+  ];
+
+  const filteredCertificates =
+    selectedYear === 'All'
+      ? sortedCertificates
+      : sortedCertificates.filter((c) => c.date === selectedYear);
 
   return (
     <section className="certificates-section">
@@ -28,15 +43,55 @@ export default function Certificates() {
         </p>
       </div>
 
+      {/* FILTER TAHUN */}
+      <div
+        className="certificates-filter"
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          gap: '10px',
+          flexWrap: 'wrap',
+          marginBottom: '28px',
+        }}
+      >
+        {years.map((year) => (
+          <button
+            key={year}
+            type="button"
+            onClick={() => setSelectedYear(year)}
+            style={{
+              padding: '7px 18px',
+              borderRadius: '99px',
+              border:
+                selectedYear === year
+                  ? '1px solid #2563eb'
+                  : '1px solid var(--border, #e2e8f0)',
+              background:
+                selectedYear === year ? '#2563eb' : 'var(--bg-card, #ffffff)',
+              color:
+                selectedYear === year
+                  ? '#ffffff'
+                  : 'var(--text-secondary, #64748b)',
+              fontSize: '13px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            {year}
+          </button>
+        ))}
+      </div>
+
       {/* ✅ GRID 4 KOLOM - BUKAN SLIDE */}
       <div className="certificates-grid" data-aos="fade-up" data-aos-delay="70">
-        {certificates.map((cert) => (
+        {filteredCertificates.map((cert) => (
           <div
             key={cert.id}
             className="certificate-card"
             onClick={() => setSelectedImage(cert.image)}>
             <div className="certificate-image">
-              <img src={cert.image} alt={cert.title} />
+              <img src={cert.image} alt={cert.title} loading="lazy" decoding="async" />
               <div className="certificate-overlay">
                 <span>🔍 Click to view</span>
               </div>
@@ -71,7 +126,7 @@ export default function Certificates() {
               onClick={() => setSelectedImage(null)}>
               ✕
             </button>
-            <img src={selectedImage} alt="Certificate Preview" />
+            <img src={selectedImage} alt="Certificate Preview" decoding="async" />
           </div>
         </div>
       )}

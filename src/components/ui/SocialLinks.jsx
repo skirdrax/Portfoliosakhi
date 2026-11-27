@@ -1,12 +1,37 @@
 export default function SocialLinks() {
   return (
     <>
+      <style>{`
+        .social-icon { position: relative; }
+        .social-icon[data-label]::after {
+          content: attr(data-label);
+          position: absolute;
+          bottom: calc(100% + 6px);
+          left: 50%;
+          transform: translateX(-50%) translateY(4px);
+          background: #0f172a;
+          color: #ffffff;
+          font-size: 10px;
+          font-weight: 600;
+          padding: 3px 7px;
+          border-radius: 5px;
+          white-space: nowrap;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .social-icon[data-label]:hover::after {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      `}</style>
       {/* SOCIAL LINKS - ATAS */}
       <div className="social-links">
         {/* LinkedIn */}
         <a
           href="https://linkedin.com/in/sakhiardra"
           className="social-icon"
+          data-label="LinkedIn"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn">
@@ -19,6 +44,7 @@ export default function SocialLinks() {
         <a
           href="https://github.com/skirdrax"
           className="social-icon"
+          data-label="GitHub"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub">
@@ -31,6 +57,7 @@ export default function SocialLinks() {
         <a
           href="mailto:ardrasakhi390@gmail.com"
           className="social-icon"
+          data-label="Email"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Email">
@@ -43,6 +70,7 @@ export default function SocialLinks() {
         <a
           href="https://instagram.com/skhiii_adrr"
           className="social-icon"
+          data-label="Instagram"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram">
@@ -58,6 +86,8 @@ export default function SocialLinks() {
         <img
           src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fwww.sakhiardra.my.id%2F&label=View&countColor=%23263759&style=plastic"
           alt="total visitors"
+          loading="lazy"
+          decoding="async"
           className="visitor-badge"
         />
       </div>

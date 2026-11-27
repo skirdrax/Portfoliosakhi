@@ -130,6 +130,8 @@ export default function Hero({ displayText, FULL_TEXT }) {
             <img
               src={ImageData.HeroImage}
               alt="Sakhi Ardra"
+              fetchPriority="high"
+              decoding="async"
               className={`hero-img ${imageLoaded ? 'loaded' : ''}`}
               onLoad={() => setImageLoaded(true)}
               onError={() => setImageLoaded(true)}

@@ -26,15 +26,23 @@ export default function Home({ FULL_TEXT }) {
     const slide = card.closest('.swiper-slide');
     const isCenterActive = slide?.classList.contains('swiper-slide-active');
 
-    if (!isCenterActive) return;
+    if (!isCenterActive) {
+      if (slide?.classList.contains('swiper-slide-prev')) {
+        swiper.slidePrev();
+      } else {
+        swiper.slideNext();
+      }
+      return;
+    }
 
     const rect = card.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
+    const ratio = clickX / rect.width;
 
-    if (clickX > rect.width / 2) {
-      swiper.slideNext();
-    } else {
+    if (ratio < 0.35) {
       swiper.slidePrev();
+    } else if (ratio > 0.65) {
+      swiper.slideNext();
     }
   };
 
@@ -61,38 +69,40 @@ export default function Home({ FULL_TEXT }) {
         <Swiper
           modules={[Pagination, Autoplay, EffectCoverflow]}
           effect="coverflow"
-          grabCursor={true}
+          grabCursor={false}
+          simulateTouch={false}
           centeredSlides={true}
-          slidesPerView="auto"
-          slideToClickedSlide={true}
+          slidesPerView={1}
+          spaceBetween={20}
           preventClicks={false}
           preventClicksPropagation={false}
           touchStartPreventDefault={false}
-          threshold={8}
+          threshold={10}
           coverflowEffect={{
-            rotate: 20,
+            rotate: 15,
             stretch: 0,
             depth: 100,
-            modifier: 1.2,
+            modifier: 1,
             slideShadows: false,
           }}
           pagination={{ clickable: true }}
           autoplay={{
-            delay: 1500,
+            delay: 2500,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
           }}
           loop={true}
+          loopAdditionalSlides={2}
           speed={500}
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           breakpoints={{
-            640: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 2.5 },
+            640: { slidesPerView: 1, spaceBetween: 20 },
+            768: { slidesPerView: 2, spaceBetween: 24 },
+            1024: { slidesPerView: 3, spaceBetween: 28 },
           }}
           className="showcase-swiper-3d">
-          {listProyek.map((project) => (
-            <SwiperSlide key={project.id}>
+          {[...listProyek, ...listProyek].map((project, idx) => (
+            <SwiperSlide key={`${project.id}-${idx}`}>
               <div
                 className="showcase-card-3d"
                 onClick={handleCardClick}
@@ -103,7 +113,7 @@ export default function Home({ FULL_TEXT }) {
                   userSelect: 'none',
                 }}>
                 <div className="showcase-card-image-3d">
-                  <img src={project.gambar} alt={project.nama} />
+                  <img src={project.gambar} alt={project.nama} loading="lazy" decoding="async" />
                   <div className="showcase-card-overlay">
                     <span className="showcase-kategori-3d">
                       {project.kategori}

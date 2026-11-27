@@ -81,7 +81,7 @@ export default function Projects({ filter, setFilter }) {
             data-aos="zoom-in"
             data-aos-delay={80 + i * 20}>
             <div className="pimg-wrap">
-              <img src={p.gambar} alt={p.nama} />
+              <img src={p.gambar} alt={p.nama} loading="lazy" decoding="async" />
             </div>
             <div className="proyek-content">
               <div className="proyek-header">
@@ -152,7 +152,7 @@ export default function Projects({ filter, setFilter }) {
             </button>
 
             <div className="project-popup-image">
-              <img src={selectedProject.gambar} alt={selectedProject.nama} />
+              <img src={selectedProject.gambar} alt={selectedProject.nama} decoding="async" />
             </div>
 
             <div className="project-popup-body">

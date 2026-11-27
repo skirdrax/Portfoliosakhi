@@ -121,9 +121,10 @@ export default function Navbar() {
           font-weight: 500; 
           color: ${textSecondary}; 
           text-decoration: none; 
-          padding: 4px 0; 
+          padding: 5px 12px; 
+          border-radius: 99px;
           position: relative; 
-          transition: color .2s; 
+          transition: color .2s, background-color .2s; 
         }
         .nav-link::after { 
           content: ''; 

@@ -31,8 +31,18 @@ const getIcon = (icon) => {
 
     case 'instagram':
       return (
-        <svg {...iconProps}>
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
         </svg>
       );
     default:
@@ -46,18 +56,39 @@ export default function Footer() {
       <style>{`
         .footer-line { height: 2px; background: var(--border); margin-top: 40px; }
         .footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding: 30px 0; }
-        .f-logo { font-size: 18px; font-weight: 900; color: var(--text-primary); text-decoration: none; text-transform: uppercase; }
+        .f-logo { font-size: 18px; font-weight: 800; color: var(--text-primary); text-decoration: none; letter-spacing: -0.03em; }
         .f-logo span { color: var(--accent-blue); }
         .f-copy { font-size: 12px; color: var(--text-muted); font-family: monospace; }
-        .social-row { display: flex; align-items: center; gap: 20px; }
-        .soc { color: var(--text-secondary); transition: all 0.2s; display: flex; text-decoration: none; padding: 5px; border: 1px solid transparent; }
-        .soc:hover { color: var(--accent-blue); transform: translateY(-3px); }
+        .social-row { display: flex; align-items: center; gap: 12px; }
+        .soc { position: relative; width: 38px; height: 38px; border-radius: 8px; color: var(--text-secondary); transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border: 1.5px solid var(--border); background: var(--bg-card, #ffffff); }
+        .soc:hover { color: var(--accent-blue); border-color: var(--accent-blue); transform: translateY(-3px); }
+        .soc::after {
+          content: attr(data-label);
+          position: absolute;
+          bottom: calc(100% + 6px);
+          left: 50%;
+          transform: translateX(-50%) translateY(4px);
+          background: #0f172a;
+          color: #ffffff;
+          font-size: 10px;
+          font-weight: 600;
+          padding: 3px 7px;
+          border-radius: 5px;
+          white-space: nowrap;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .soc:hover::after {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
       `}</style>
 
       <div className="footer-line" />
       <footer className="footer">
         <a href="#beranda" className="f-logo">
-          sakhi<span>ardra</span>
+          sakhi<span>Ardra</span>
         </a>
         <p className="f-copy">© 2026 Sakhi Ardra Handaru</p>
         <div className="social-row">

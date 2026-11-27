@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import './styles/main.css';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -10,12 +10,12 @@ import Modal from './components/ui/Modal';
 import ChatBotCohere from './components/ChatBotCohere';
 import LoadingScreen from './components/ui/LoadingScreen';
 
-// PAGES
+// PAGES (Home eager, others lazy-loaded for faster initial load)
 import Home from './pages/Home';
-import About from './pages/About';
-import Projects from './pages/Projects';
-import Contact from './pages/Contact';
-import Certificates from './pages/Certificates';
+const About = lazy(() => import('./pages/About'));
+const Projects = lazy(() => import('./pages/Projects'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Certificates = lazy(() => import('./pages/Certificates'));
 
 import { useScrollReveal } from './components/hooks/useScrollReveal';
 import { useCursor } from './components/hooks/useCursor';

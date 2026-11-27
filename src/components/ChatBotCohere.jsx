@@ -112,7 +112,7 @@ Q: Apa email Sakhi?
 A: Email Sakhi adalah ardrasakhi390@gmail.com.
 
 INSTRUKSI:
-- Jawab dengan SANGAT SINGKAT, maksimal 10 kata
+- Jawab dengan SANGAT SINGKAT, padat, dan kalimat utuh maksimal 10 kata (jangan terpotong).
 - Gunakan bahasa Indonesia
 - Jika ditanya kontak, berikan email: ardrasakhi390@gmail.com
 `,
@@ -159,13 +159,10 @@ INSTRUKSI:
         return;
       }
 
-      // ✅ BATASI OUTPUT MAKSIMAL 10 KATA
       let reply = data.text || 'Maaf, saya tidak bisa menjawab pertanyaan itu.';
-
-      // Potong jadi maksimal 10 kata
-      const words = reply.split(' ');
+      const words = reply.trim().split(/\s+/);
       if (words.length > 10) {
-        reply = words.slice(0, 10).join(' ') + '...';
+        reply = words.slice(0, 10).join(' ');
       }
 
       // ✅ JAWABAN NORMAL (DIPOTONG 10 KATA)
