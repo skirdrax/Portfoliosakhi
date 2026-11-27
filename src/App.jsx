@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect } from 'react';
 import './styles/main.css';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -10,12 +10,12 @@ import Modal from './components/ui/Modal';
 import ChatBotCohere from './components/ChatBotCohere';
 import LoadingScreen from './components/ui/LoadingScreen';
 
-// PAGES (Home eager, others lazy-loaded for faster initial load)
+// PAGES
 import Home from './pages/Home';
-const About = lazy(() => import('./pages/About'));
-const Projects = lazy(() => import('./pages/Projects'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Certificates = lazy(() => import('./pages/Certificates'));
+import About from './pages/About';
+import Projects from './pages/Projects';
+import Contact from './pages/Contact';
+import Certificates from './pages/Certificates';
 
 import { useScrollReveal } from './components/hooks/useScrollReveal';
 import { useCursor } from './components/hooks/useCursor';
@@ -38,11 +38,11 @@ export default function App() {
 
   useEffect(() => {
     AOS.init({
-      duration: 800,
-      easing: 'ease-in-out',
+      duration: 350,
+      easing: 'ease-out',
       once: true,
       mirror: false,
-      offset: 80,
+      offset: 40,
     });
   }, []);
 
