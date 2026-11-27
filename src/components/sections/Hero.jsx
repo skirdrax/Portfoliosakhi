@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import SocialLinks from '../ui/SocialLinks';
 import ImageData from '../../data/image';
 import { Link } from 'react-router-dom';
+import ProgressImage from '../ui/ProgressImage';
 
 export default function Hero({ displayText, FULL_TEXT }) {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -121,12 +122,12 @@ export default function Hero({ displayText, FULL_TEXT }) {
             ref={imgWrapRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}>
-            <img
+            <ProgressImage
               src={ImageData.HeroImage}
               alt="Sakhi Ardra"
               fetchPriority="high"
               decoding="async"
-              className="hero-img loaded"
+              className="hero-img"
             />
 
             <div className="corner tl" />

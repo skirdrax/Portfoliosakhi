@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { ORGANIZATIONS } from '../../data/organizations';
 import SocialLinks from '../ui/SocialLinks';
+import ProgressImage from '../ui/ProgressImage';
 
 export default function About() {
   const [showOrgPopup, setShowOrgPopup] = useState(null);
@@ -82,12 +83,12 @@ export default function About() {
             onMouseLeave={handleMouseLeave}
             data-aos="fade-left"
             data-aos-delay="60">
-            <img
+            <ProgressImage
               src="/assets/skhi-about.jpeg"
               alt="Sakhi Ardra"
               fetchPriority="high"
               decoding="async"
-              className="about-img loaded"
+              className="about-img"
             />
 
             <div className="about-img-corner tl"></div>
