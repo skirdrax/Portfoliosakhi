@@ -8,61 +8,21 @@ export default function ProgressImage({
   decoding = 'async',
   loading,
 }) {
-  const [percent, setPercent] = useState(0);
   const [loaded, setLoaded] = useState(false);
-  const [blobUrl, setBlobUrl] = useState(null);
+  const [showLoader, setShowLoader] = useState(false);
 
   useEffect(() => {
-    let active = true;
-    let objectUrl = null;
-
-    async function loadWithProgress() {
-      try {
-        const res = await fetch(src);
-        if (!res.ok || !res.body) throw new Error('Stream unavailable');
-
-        const total = Number(res.headers.get('content-length')) || 0;
-        const reader = res.body.getReader();
-        const chunks = [];
-        let received = 0;
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          chunks.push(value);
-          received += value.length;
-          if (active && total > 0) {
-            setPercent(Math.min(99, Math.round((received / total) * 100)));
-          }
-        }
-
-        const blob = new Blob(chunks);
-        objectUrl = URL.createObjectURL(blob);
-        if (active) {
-          setBlobUrl(objectUrl);
-          setPercent(100);
-          setLoaded(true);
-        }
-      } catch {
-        if (active) {
-          setBlobUrl(src);
-          setPercent(100);
-          setLoaded(true);
-        }
-      }
+    if (loaded) {
+      setShowLoader(false);
+      return;
     }
-
-    loadWithProgress();
-
-    return () => {
-      active = false;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-    };
-  }, [src]);
+    const timer = setTimeout(() => setShowLoader(true), 150);
+    return () => clearTimeout(timer);
+  }, [loaded, src]);
 
   return (
     <>
-      {!loaded && (
+      {!loaded && showLoader && (
         <div
           style={{
             position: 'absolute',
@@ -70,27 +30,39 @@ export default function ProgressImage({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            gap: '6px',
             background: 'rgba(15, 23, 42, 0.06)',
             zIndex: 2,
-            fontSize: '14px',
-            fontWeight: 700,
-            color: '#2563eb',
-            fontFamily: 'monospace',
           }}
         >
-          {percent}%
+          <style>{`
+            @keyframes waveBox {
+              0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+              30% { transform: translateY(-8px); opacity: 1; }
+            }
+            .wave-box {
+              width: 10px;
+              height: 10px;
+              border-radius: 3px;
+              background: #2563eb;
+              animation: waveBox 0.9s infinite ease-in-out;
+            }
+          `}</style>
+          <span className="wave-box" style={{ animationDelay: '0s' }} />
+          <span className="wave-box" style={{ animationDelay: '0.15s' }} />
+          <span className="wave-box" style={{ animationDelay: '0.3s' }} />
         </div>
       )}
-      {blobUrl && (
-        <img
-          src={blobUrl}
-          alt={alt}
-          fetchPriority={fetchPriority}
-          decoding={decoding}
-          loading={loading}
-          className={`${className} ${loaded ? 'loaded' : ''}`}
-        />
-      )}
+      <img
+        src={src}
+        alt={alt}
+        fetchPriority={fetchPriority}
+        decoding={decoding}
+        loading={loading}
+        className={`${className} ${loaded ? 'loaded' : ''}`}
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+      />
     </>
   );
 }

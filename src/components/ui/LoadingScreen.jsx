@@ -13,10 +13,8 @@ export default function LoadingScreen({ onDone }) {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(() => {
-            setFadeOut(true);
-            setTimeout(onDone, 400);
-          }, 400);
+          setFadeOut(true);
+          setTimeout(onDone, 150);
           return 100;
         }
         return prev + 10;
