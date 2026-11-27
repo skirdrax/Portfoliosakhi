@@ -121,20 +121,12 @@ export default function Hero({ displayText, FULL_TEXT }) {
             ref={imgWrapRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}>
-            {!imageLoaded && (
-              <div className="hero-img-loading">
-                <div className="hero-img-spinner"></div>
-              </div>
-            )}
-
             <img
               src={ImageData.HeroImage}
               alt="Sakhi Ardra"
               fetchPriority="high"
               decoding="async"
-              className={`hero-img ${imageLoaded ? 'loaded' : ''}`}
-              onLoad={() => setImageLoaded(true)}
-              onError={() => setImageLoaded(true)}
+              className="hero-img loaded"
             />
 
             <div className="corner tl" />

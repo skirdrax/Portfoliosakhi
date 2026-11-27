@@ -82,20 +82,12 @@ export default function About() {
             onMouseLeave={handleMouseLeave}
             data-aos="fade-left"
             data-aos-delay="60">
-            {!imageLoaded && (
-              <div className="about-img-loading">
-                <div className="about-img-spinner"></div>
-              </div>
-            )}
-
             <img
               src="/assets/skhi-about.jpeg"
               alt="Sakhi Ardra"
-              loading="lazy"
+              fetchPriority="high"
               decoding="async"
-              className={`about-img ${imageLoaded ? 'loaded' : ''}`}
-              onLoad={() => setImageLoaded(true)}
-              onError={() => setImageLoaded(true)}
+              className="about-img loaded"
             />
 
             <div className="about-img-corner tl"></div>
