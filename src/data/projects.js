@@ -17,9 +17,9 @@ export const listProyek = [
     deskFull:
       'SOFTCOMP HIMA-RPL is the official website for the software competition organized by HIMA RPL Politeknik Negeri Indramayu. This website serves as a central hub for registration information, schedules, and participant announcements. Built with standard web technologies to ensure broad accessibility.',
     tools: ['HTML', 'CSS', 'Javascript', 'PHP', 'SQL'],
-    github: 'https://github.com/skirdrax/softcomp-hima-rpl',
+    github: null,
     figma: null,
-    liveDemo: 'https://sakhi-hostcicd.infinityfreeapp.com/frontend/index.php',
+    liveDemo: 'http://softcomp.freedev.app/',
   },
   {
     id: 2,
@@ -30,7 +30,7 @@ export const listProyek = [
     deskFull:
       'Pocket Radar is a personal finance tracking application that helps users manage expenses and income easily and efficiently. The app features budget planning, visual financial reports, and bill reminder notifications.',
     tools: ['Flutter', 'Firebase', 'Figma', 'Canva'],
-    github: 'https://github.com/skirdrax/pocket-radar',
+    github: null,
     figma: null,
     liveDemo:
       'https://drive.google.com/drive/folders/1JNprvN24hUdXYlZN9OUHJIXlKQSpjiV6?usp=sharing',
@@ -44,7 +44,7 @@ export const listProyek = [
     deskFull:
       'ReRe Petshop is a multiplatform pet shop website that provides an online shopping experience for pet products, including food, accessories, and health supplies. The site features product listings, shopping cart functionality, and secure checkout.',
     tools: ['React JS', 'Laravel', 'MySQL', 'Llama'],
-    github: null,
+    github: 'https://github.com/MHAchrain/PROYEK-2-RERE-PetShop',
     figma: null,
     liveDemo: 'https://rerepetshop.biz.id',
   },
@@ -57,7 +57,7 @@ export const listProyek = [
     deskFull:
       'The SMAIT Bunayya Alumni Association website serves as a platform to view and connect with the distribution of SMAIT Bunayya alumni. This site displays an alumni distribution map, activity information, and a communication forum among alumni.',
     tools: ['React', 'HTML', 'CSS'],
-    github: 'https://github.com/skirdrax/ika-smaitbunayya',
+    github: 'https://github.com/skirdrax/ikasmaitbunayya',
     figma: null,
     liveDemo: 'https://ika-smaitbunayya.web.id/',
   },
@@ -85,7 +85,7 @@ export const listProyek = [
     deskFull:
       'POS Skirdrax is an integrated Point of Sale web application designed to streamline cashier operations, sales tracking, and real-time inventory synchronization using Google Sheets as a dynamic backend solution.',
     tools: ['HTML', 'CSS', 'JS  van', 'S sheet', 'G script'],
-    github: 'https://github.com/skirdrax/ika-smaitbunayya',
+    github: null,
     figma: null,
     liveDemo: 'https://pos-skirdrax.netlify.app',
   },
